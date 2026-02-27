@@ -1,0 +1,21 @@
+# Security: Prevent directory listing
+Options -Indexes
+
+# Security: Prevent access to .env and hidden files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Rewrite Engine
+RewriteEngine On
+
+# Redirect /me/admin to admin/index.php
+RewriteRule ^me/admin$ admin/index.php [L]
+RewriteRule ^me/admin/(.*)$ admin/$1 [L]
+RewriteRule ^me/login.php$ admin/login.php [L]
+
+# Handle assets and routing
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [L,QSA]

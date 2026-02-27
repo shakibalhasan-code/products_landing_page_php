@@ -1,0 +1,252 @@
+:root {
+    --primary-color: #00a651;
+    /* Triphala Green */
+    --secondary-color: #f3f4f6;
+    --text-color: #1f2937;
+    --white: #ffffff;
+    --danger-color: #ef4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--white);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Sections */
+.top-header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 15px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.banner-image {
+    width: 100%;
+    display: block;
+    padding: 20px;
+}
+
+.section-title-banner {
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 10px;
+    margin: 20px 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.cta-button {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Benefits Grid */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 0 20px;
+}
+
+.benefit-card {
+    background: var(--white);
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+    border-radius: 5px;
+    font-size: 0.85rem;
+}
+
+.benefit-card i.fa-star {
+    color: #000;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Instructions */
+.usage-box {
+    padding: 20px;
+    text-align: center;
+    font-size: 1rem;
+    color: #444;
+}
+
+/* Pricing */
+.pricing-box {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #eee;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 1.1rem;
+}
+
+.new-price {
+    color: var(--danger-color);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.delivery-note {
+    color: var(--danger-color);
+    font-weight: 700;
+}
+
+/* Order Form */
+.order-section {
+    padding: 30px 20px;
+    background: #f9fafb;
+}
+
+.form-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 30px;
+}
+
+.billing-details,
+.order-summary {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+/* Product Selection in Form */
+.product-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-btn {
+    width: 25px;
+    height: 25px;
+    background: #eee;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+/* Shipping Control */
+.shipping-options {
+    margin: 15px 0;
+}
+
+.shipping-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 15px;
+    border-top: 2px solid #eee;
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+.place-order-btn {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.animate {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.8s ease-out;
+}
+
+.animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

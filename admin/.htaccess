@@ -1,0 +1,11 @@
+# Prevent directory listing
+Options -Indexes
+
+# Only allow access to PHP files directly
+<FilesMatch "\.php$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Specifically protect the login page logic if needed
+# (Already handled by session logic in PHP)
